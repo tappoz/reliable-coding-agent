@@ -1,19 +1,19 @@
-# Engineering with an AI Agent --- from idea to verified change
+# Engineering with an AI Agent from idea to verified change
 
 A disciplined, human-directed workflow for using an autonomous coding
 agent to **ship better software faster**.
 
 This repository contains two things:
 
--   `AGENTS.md` --- engineering standards and guardrails applied
+-   `AGENTS.md`  engineering standards and guardrails applied
     throughout the work.
--   `ag-task-interview/` --- a structured workflow for turning ideas
+-   `ag-task-interview/`  a structured workflow for turning ideas
     into implementation-ready decisions, evidence-backed research, and
     reviewable changes.
 
 The goal is not to let an agent make unchecked decisions. It is to
-delegate the work machines are good at---exploration, synthesis,
-implementation, analysis and verification---while keeping the engineer
+delegate the work machines are good at like exploration, synthesis,
+implementation, analysis and verification while keeping the engineer
 in control of product and architectural decisions.
 
 ## Why this workflow
@@ -43,36 +43,36 @@ the decisions that matter.
 
 Use `/skill:ag-task-interview` to start.
 
-### 1. Feature specification → implementation
+### 1. Feature specification then implementation
 
 For a feature the team has decided to pursue:
 
-1.  **Explore** --- inspect the codebase and domain, identify
+1.  **Explore**  inspect the codebase and domain, identify
     constraints, unknowns, dependencies and possible approaches.
-2.  **Challenge the specification** --- grill the proposed spec:
+2.  **Challenge the specification**  grill the proposed spec:
     question every assumption, decision, omission, ambiguity and
     inconsistency. Compare options, explain trade-offs, recommend a
     choice and ask the engineer to resolve open questions.
-3.  **Implement** --- after the specification and decisions are agreed,
+3.  **Implement**  after the specification and decisions are agreed,
     implement against it. Follow the engineering standards, add/maintain
     BDD tests, verify behaviour, work on a Git branch and prepare a pull
     request.
 
-### 2. Research → decision
+### 2. Research then decision
 
 For a possible feature or technology that has not yet been approved:
 
-1.  **Explore** --- investigate the problem, codebase, alternatives and
+1.  **Explore**  investigate the problem, codebase, alternatives and
     relevant technologies. Separate verified facts from hypotheses.
-2.  **Report** --- produce a decision-ready research document and, where
+2.  **Report**  produce a decision-ready research document and, where
     useful, a Jupyter notebook with reproducible analysis: absolute
     values, percentages, comparisons, assumptions and data sources.
-3.  **Challenge the findings** --- grill the report, methodology, data,
+3.  **Challenge the findings**  grill the report, methodology, data,
     interpretations and recommendations. Expose uncertainty, challenge
     conclusions, compare options and trade-offs, and let the engineer
     decide what the evidence supports.
 
-Research ends with an informed decision---not an automatic commitment to
+Research ends with an informed decision, not an automatic commitment to
 build.
 
 ## The guardrails
@@ -80,7 +80,7 @@ build.
 `AGENTS.md` defines the engineering contract. It covers:
 
 -   Clean, maintainable code and consistent conventions.
--   Useful, structured logging---not noisy or sensitive output.
+-   Useful, structured logging, not noisy or sensitive output.
 -   Comments that explain intent and non-obvious decisions, not restate
     code.
 -   Behaviour-driven tests that describe observable outcomes.
@@ -126,13 +126,13 @@ evidence.**
 
 ## References
 
--   [Pi coding agent ---
+-   [Pi coding agent
     documentation](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent/docs)
--   [Pi --- skills
+-   [Pi  skills
     documentation](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md)
 -   [Agent Skills specification](https://agentskills.io/)
--   [Matt Pocock --- Grill-Me](https://github.com/mattpocock/skills)
--   [Cucumber --- Behaviour-Driven
+-   [Matt Pocock  Grill-Me](https://github.com/mattpocock/skills)
+-   [Cucumber  Behaviour-Driven
     Development](https://cucumber.io/docs/bdd/)
--   [GitHub --- About pull
+-   [GitHub  About pull
     requests](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests)
