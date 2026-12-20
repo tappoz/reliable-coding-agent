@@ -75,6 +75,68 @@ For a possible feature or technology that has not yet been approved:
 Research ends with an informed decision, not an automatic commitment to
 build.
 
+## Example commands
+
+Copy and paste these, replacing the paths and the problem description with your own. Every command opens with a one-line flow and stage summary (for example `Flow: research, stage 1 (research)`) so you can correct it before anything is written. The skill is invoked with `/ag-task-interview`.
+
+### Research a problem before deciding to build
+
+| Developer problem                              | Command                                                                                                                   |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Compare options for ingesting data from an API | `/ag-task-interview research the options to ingest all data points of type ABC from this API https://api.example.ai/docs` |
+| Investigate a possible feature or technology   | `/ag-task-interview research whether caching API responses would cut our cloud bill`                                      |
+
+These run **stage 1 (research)** of the research flow: sources, options, trade-offs, sizing and a measurement plan, written to `research-<title>.md` in a task folder.
+
+### Turn a research document into a decision-ready report
+
+| Developer problem                              | Command                                                           |
+| ---------------------------------------------- | ----------------------------------------------------------------- |
+| Build the report from an existing research doc | `/ag-task-interview stage: report research-ingest-api-options.md` |
+
+This runs **stage 2 (report)**: a cached, numbered pipeline, generated notebooks with two-sided plots, a one-page summary and a brief for decision makers.
+
+### Audit research and report before deciding
+
+| Developer problem                                   | Command                                                                         |
+| --------------------------------------------------- | ------------------------------------------------------------------------------- |
+| Review the research and the report in a task folder | `/ag-task-interview review the research and the report in /path/to/task-folder` |
+
+This runs **stage 3 (review)**: checks the document, report, data and code, and edits only what you approve.
+
+### Go from idea to an agreed specification
+
+| Developer problem                          | Command                                                                                                    |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
+| Add a Slack alert when a process times out | `/ag-task-interview add a Slack alert when there is a time out in this process defined at /path/to/folder` |
+| Write a spec from a research document      | `/ag-task-interview write the spec from /path/to/folder/research-<title>.md`                               |
+
+These run **stage 1 (create)** of the spec flow: interview rounds in dependency order, then `spec-<title>.md` written for a junior developer.
+
+### Review and implement an agreed specification
+
+| Developer problem          | Command                                                        |
+| -------------------------- | -------------------------------------------------------------- |
+| Audit a spec before coding | `/ag-task-interview review /path/to/folder/spec-<title>.md`    |
+| Implement an agreed spec   | `/ag-task-interview implement /path/to/folder/spec-<title>.md` |
+
+**Review** (stage 2) audits the spec against the code and asks numbered questions. **Implement** (stage 3) confirms the ticket and branch, runs one commit per tested checkpoint, pushes and opens a draft pull request.
+
+### Force a specific flow and stage
+
+| Goal                        | Command                                                     |
+| --------------------------- | ----------------------------------------------------------- |
+| Research flow, report stage | `/ag-task-interview flow: research stage: report <problem>` |
+| Spec flow, implement stage  | `/ag-task-interview flow: spec stage: implement <problem>`  |
+
+The wording and the files usually pick the flow and stage for you; use these only when you want to override.
+
+### Show the full usage
+
+| Goal                        | Command                                                |
+| --------------------------- | ------------------------------------------------------ |
+| Print the skill's help text | `/ag-task-interview help` (also `-h`, `--help` or `?`) |
+
 ## The guardrails
 
 `AGENTS.md` defines the engineering contract. It covers:
