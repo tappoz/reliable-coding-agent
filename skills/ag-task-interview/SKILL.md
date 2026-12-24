@@ -63,6 +63,67 @@ Notes
 3. **Ambiguous:** a spec with both "review" and "implement" wording defaults to review; a request that could be research or a build is research when the best option is not known yet, create when it is. Otherwise ask.
 4. Open the reply with one line, for example `Flow: research, stage 2 (report)` or `Flow: spec, stage 3 (implement)`, so the user can correct it.
 
+## Flow overview
+
+The two flows and their gated stages, summarized:
+
+```mermaid
+flowchart TD
+    Start([Start: user request]) --> Pick{"flow / stage chosen?"}
+    Pick -->|research / investigate / research-*.md | RF[Research Flow]
+    Pick -->|spec / feature / spec-*.md | SF[Spec Flow]
+
+    subgraph Research["Research Flow: explores, measures, recommends"]
+        direction TB
+        R1[Stage 1: research<br/>goal, sources, sizing,<br/>scenarios, criteria,<br/>measurement plan]
+        R1 --> G1{Gate 1: explicit yes?}
+        G1 -- yes --> R2[Stage 2: report<br/>cached pipeline, notebooks,<br/>figures, summary<br/>optional — skip if no data]
+        G1 -- no --> Stop1([stop: nothing written])
+        R2 --> G2{Gate 2: explicit yes?}
+        G2 -- yes --> R3[Stage 3: review<br/>audit document/report/code,<br/>apply approved fixes only]
+        G2 -- no --> Stop2([stop])
+        R3 --> RDone([research complete])
+    end
+
+    subgraph Spec["Spec Flow: builds the feature"]
+        direction TB
+        S1[Stage 1: create<br/>inputs & gotchas, core flow,<br/>data & APIs, edge cases,<br/>logging + BDD test plan]
+        S1 --> G3{Gate 1: explicit yes?}
+        G3 -- yes --> S2[Stage 2: review<br/>audit spec against code,<br/>5 finding groups,<br/>complete logging/comments/tests]
+        G3 -- no --> Stop3([stop: no code/tests/git])
+        S2 --> G4{Gate 2: explicit yes?}
+        G4 -- yes --> S3[Stage 3: implement<br/>checkpoint order → tests → commit<br/>→ push → draft PR?]
+        G4 -- no --> Stop4([stop])
+        S3 --> SDone([spec complete])
+    end
+
+    classDef gate fill:#f9f,stroke:#333,stroke-width:2px
+    classDef stage fill:#e1f5e1,stroke:#2e7d32,stroke-width:2px
+    class G1,G2,G3,G4 gate
+    class R1,R2,R3,S1,S2,S3 stage
+    linkStyle default stroke-width:2px
+```
+
+Each stage also runs the **Grill-Me loop** internally before any file is written:
+
+```mermaid
+flowchart LR
+    subgraph Stage["Any stage (research / spec create / spec review / spec implement)"]
+        direction TB
+        Grill[Grill-Me rounds<br/>5–8 questions per round<br/>answer from code & data first]
+        Grill --> Gate{Explicit yes?}
+        Gate -- yes --> Write[Write this stage's deliverables only]
+        Gate -- no --> Revise[Revise decisions /<br/>re-answer questions]
+        Revise --> Grill
+        Write --> Next[Next stage needs<br/>a new explicit yes]
+    end
+
+    classDef gate fill:#f9f,stroke:#333,stroke-width:2px
+    classDef stage fill:#e1f5e1,stroke:#2e7d32,stroke-width:2px
+    class Gate gate
+    class Grill,Write,Next stage
+```
+
 ## Rules for every stage
 
 **Standards.** Follow the global `AGENTS.md` and any project `AGENTS.md`, and flag anything that contradicts them. Three rules carry into code: the spec stages create and review write them into the spec, implement follows them, and the pipeline scripts of the report stage follow 1 and 2 (tests optional):
