@@ -26,7 +26,7 @@ knowledge and assumptions against the code and the data, and waits at a gate.
                  prompt alone (quoted files, gotchas, tickets, documents, conversations)
    review        audit report, rounds of questions; edits only what you approve
    implement     confirms the ticket and branch, one commit per tested
-                 checkpoint, then a push and a draft PR
+                 checkpoint, then a push; asks before opening a draft PR
 
 Picked from your wording and the task folder, or forced with
  "flow: research|spec" and "stage: research|report|review|create|implement"
@@ -48,8 +48,9 @@ Notes
    that needs your login: you run it.
  - Every stage can run again; later rounds update its files in place.
  - Work may be tracked in a ticketing system like Jira.
- - Implement never merges, force-pushes or edits the spec, and comments the PR link
-   on the ticket in the ticketing system.
+ - Implement never merges, force-pushes or edits the spec; it pushes the branch and
+   asks before opening a draft PR, and comments the PR link on the ticket only if a PR
+   was opened.
 ```
 
 ## Pick the flow and the stage
@@ -196,9 +197,12 @@ This stage overrides the AGENTS.md if it mentions "no staging, no commits" rule:
 5. **Checkpoints,** in the order of the checklist, following the three standards; never edit the spec. Run the tests that need no remote execution (for example the tests with no remote Airflow orchestrator or remote database dbt) with the repo's runner; never commit a checkpoint whose runnable tests fail; flag checkpoints that cannot be tested locally.
 6. **Commit** each checkpoint as `<prefix>: <summary>` (`feat fix refactor docs style test chore`).
 7. **Stop on failure:** report the exact output and ask; never skip ahead.
-8. **Push and draft PR:** `git push -u origin <branch>`, when the command is available `gh pr create --draft` with the matching template if available in the repository; the body lists the checkpoints, the tests run and not run, and the spec path.
-9. **Comment on ticket in the ticketing system** once the PR exists, use the MCP for the ticketing system if available; if none is installed, you may search online for potential MCP servers to install. Plain text with the PR title, its bare URL, the branch and the draft status. Post once; on failure report the exact error.
-10. **Report:** the PR URL, the key and link, the checkpoints with their SHAs, tests run and not run, dev/prod steps left to do by hand, and whether the comment was posted. Never merge, never force-push, never commit secrets.
+8. **Push the branch:** `git push -u origin <branch>`. This always happens at the end of the implement stage; it is authorized by the stage's `yes` gate.
+9. **Ask about the draft PR:** after the push succeeds, ask the user whether to open a draft PR on the branch. Wait for an explicit `yes` or `no`.
+   - If `yes`: `gh pr create --draft` with the matching template if available in the repository; the body lists the checkpoints, the tests run and not run, and the spec path.
+   - If `no`: skip PR creation; the branch remains pushed but without a PR.
+10. **Comment on the ticket only if a draft PR was opened:** use the MCP for the ticketing system if available; if none is installed, you may search online for potential MCP servers to install. Plain text with the PR title, its bare URL, the branch and the draft status. Post once; on failure report the exact error. If no PR was opened, skip this step and note it in the report.
+11. **Report:** whether a draft PR was opened (and its URL) or skipped, the ticket key and link, the checkpoints with their SHAs, tests run and not run, dev/prod steps left to do by hand, and whether the ticket comment was posted. Never merge, never force-push, never commit secrets.
 
 ### Stage authorization (each stage is independent)
 
@@ -211,4 +215,4 @@ An explicit `yes` at the end of a stage authorizes **only** that stage's deliver
 | Research 3 (review) | Approved edits only; dated Tested entry | Implementation |
 | Spec 1 (create) | `spec-<title>.md` | Code, tests, Git state |
 | Spec 2 (review) | Approved edits to spec; completed logging/comment/test sections | Implementation |
-| Spec 3 (implement) | One commit per checkpoint; push; draft PR | Merging, force-pushing, secrets |
+| Spec 3 (implement) | One commit per checkpoint; push; draft PR only if agreed at runtime | Merging, force-pushing, secrets |
